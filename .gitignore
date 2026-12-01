@@ -1,0 +1,24 @@
+# Python packaging / egg-info
+*.egg-info/
+task_cli.egg-info/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+!.env.template
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+service-account*.json
+
+# Claude & local AI agent files
+.claude/
+.claude.json
+.claude.local.json
+claude.local.md
+.cursor/
+.aider*
