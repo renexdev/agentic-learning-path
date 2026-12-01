@@ -1,7 +1,3 @@
-# Python packaging / egg-info
-*.egg-info/
-task_cli.egg-info/
-
 # Environment & secrets
 .env
 .env.*
