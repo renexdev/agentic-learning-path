@@ -17,7 +17,7 @@ def edit(
         str | None, typer.Option("--title", "-t", help="new task title")
     ] = None,
     priority: Annotated[
-        str | None, typer.Option("--priority", "-p", help="new priority level")
+        str | None, typer.Option("--priority", "-p", help="new priority (low, medium, high)")
     ] = None,
 ) -> None:
     """Edit the title or priority of a task."""
@@ -38,11 +38,11 @@ def edit(
             display.error(f"Invalid priority: {priority}. Use low, medium, or high")
             raise typer.Exit(EXIT_INVALID_INPUT)
 
-    tasks = load_tasks()
-
     if task_id < 1:
         display.error("Task ID must be positive")
         raise typer.Exit(EXIT_INVALID_INPUT)
+
+    tasks = load_tasks()
 
     if task_id > len(tasks):
         display.error(f"Task {task_id} not found")
