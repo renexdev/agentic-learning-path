@@ -22,7 +22,7 @@ def edit(
 ) -> None:
     """Edit the title or priority of a task."""
     if title is None and priority is None:
-        display.warning("no edits were done, specify title or priority")
+        display.error("no edits were done, specify title or priority")
         raise typer.Exit(EXIT_INVALID_INPUT)
 
     # Validate inputs before touching storage
