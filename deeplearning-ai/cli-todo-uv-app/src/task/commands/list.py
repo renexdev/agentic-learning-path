@@ -5,7 +5,7 @@ import typer
 from task import display
 from task.constants import EXIT_INVALID_INPUT
 from task.models import Priority
-from task.storage import get_tasks
+from task.storage import get_tasks_with_ids
 
 app = typer.Typer()
 
@@ -38,10 +38,11 @@ def list(
         done_filter = False  # Default: show only pending
 
     # Get filtered tasks
-    tasks = get_tasks(done=done_filter, priority=priority_filter)
+    pairs = get_tasks_with_ids(done=done_filter, priority=priority_filter)
 
-    if not tasks:
+    if not pairs:
         display.warning("No tasks found")
         return
 
-    display.table(tasks)
+    # Show storage IDs so `#` matches what edit/done/clear act on
+    display.table([t for _, t in pairs], ids=[i for i, _ in pairs])

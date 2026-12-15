@@ -166,3 +166,38 @@ class TestClearStorageEffects:
         assert len(tasks) == 1
         assert tasks[0].title == "First task"
         assert tasks[0].done is False
+
+
+class TestClearRobustness:
+    """Concurrent changes and unusual titles."""
+
+    def test_task_changed_after_confirmation_is_not_deleted(
+        self, runner, sample_data, temp_storage, monkeypatch
+    ):
+        """Test that a task replaced while the prompt is open is not deleted."""
+        import typer
+
+        from task import storage
+
+        def confirm_after_concurrent_delete(*args, **kwargs):
+            # Another process removes task 1 while we wait for the answer
+            storage.delete_task(1)
+            return True
+
+        monkeypatch.setattr(typer, "confirm", confirm_after_concurrent_delete)
+
+        result = runner.invoke(app, ["clear", "1"])
+
+        assert result.exit_code == 1
+        assert "nothing deleted" in result.output
+        assert [t.title for t in load_tasks()] == ["Second task"]
+
+    def test_title_with_markup_deletes_cleanly(self, runner, temp_storage):
+        """Test that Rich markup in a title does not crash after deleting."""
+        runner.invoke(app, ["add", "oops[/]"])
+
+        result = runner.invoke(app, ["clear", "1", "--force"])
+
+        assert result.exit_code == 0
+        assert "Deleted 'oops[/]'" in result.output
+        assert load_tasks() == []

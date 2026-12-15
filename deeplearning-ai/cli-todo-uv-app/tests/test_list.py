@@ -219,3 +219,25 @@ class TestList:
         # Both tasks should be visible with --all
         assert "First task" in result.output
         assert "Second task" in result.output
+
+    def test_ids_match_storage_when_filtered(self, runner, sample_data):
+        """Test that '#' shows the storage ID, not the row number, when filtered.
+
+        sample_data has a pending task at ID 1 and a done task at ID 2; the
+        --done view must show the done task as #2 so `clear 2` targets it.
+        """
+        result = runner.invoke(app, ["list", "--done"])
+
+        assert result.exit_code == 0
+        row = next(line for line in result.output.splitlines() if "Second task" in line)
+        assert "2" in row.split("Second task")[0]
+        assert "1" not in row.split("Second task")[0]
+
+    def test_title_with_markup_is_shown_literally(self, runner, temp_storage):
+        """Test that Rich markup in a title is printed, not interpreted."""
+        runner.invoke(app, ["add", "oops[/]"])
+
+        result = runner.invoke(app, ["list"])
+
+        assert result.exit_code == 0
+        assert "oops[/]" in result.output

@@ -14,16 +14,16 @@ def done(
     task_id: Annotated[int, typer.Argument(help="task ID to mark as completed")],
 ) -> None:
     """Mark a task as completed."""
-    tasks = load_tasks()
-
-    # Validate task ID (1-indexed)
+    # Validate task ID (1-indexed) before touching storage
     if task_id < 1:
         display.error("Task ID must be positive")
         raise typer.Exit(EXIT_INVALID_INPUT)
 
+    tasks = load_tasks()
+
     if task_id > len(tasks):
         display.error(f"Task {task_id} not found")
-        raise typer.Exit(EXIT_INVALID_INPUT)
+        raise typer.Exit(EXIT_ERROR)
 
     # Mark task as done
     task = tasks[task_id - 1]
