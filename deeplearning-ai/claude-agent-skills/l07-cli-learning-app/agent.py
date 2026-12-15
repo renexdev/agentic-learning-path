@@ -7,7 +7,9 @@ from claude_agent_sdk import (
 from utils import display_message
 
 load_dotenv()
-NOTION_TOKEN = os.environ.get("NOTION_TOKEN")
+NOTION_TOKEN = os.environ.get("NOTION_TOKEN") or os.environ.get("NOTION_API_KEY")
+if not NOTION_TOKEN:
+    raise SystemExit("NOTION_TOKEN is not set. Add NOTION_TOKEN=... to a .env file in this folder.")
 
 PROMPTS_DIR = "prompts"
 
