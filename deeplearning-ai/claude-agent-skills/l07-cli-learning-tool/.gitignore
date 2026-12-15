@@ -1,0 +1,11 @@
+# uv
+*.venv
+
+# Python packaging / egg-info
+*.egg-info/
+task_cli.egg-info/
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
