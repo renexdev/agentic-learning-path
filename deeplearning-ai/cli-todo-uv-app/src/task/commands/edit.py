@@ -17,15 +17,19 @@ def edit(
         str | None, typer.Option("--title", "-t", help="new task title")
     ] = None,
     priority: Annotated[
-        str | None, typer.Option("--priority", "-p", help="new priority level")
+        str | None, typer.Option("--priority", "-p", help="new priority (low, medium, high)")
     ] = None,
 ) -> None:
     """Edit the title or priority of a task."""
     if title is None and priority is None:
-        display.warning("no edits were done, specify title or priority")
+        display.error("no edits were done, specify title or priority")
         raise typer.Exit(EXIT_INVALID_INPUT)
 
     # Validate inputs before touching storage
+    if task_id < 1:
+        display.error("Task ID must be positive")
+        raise typer.Exit(EXIT_INVALID_INPUT)
+
     if title is not None and not title.strip():
         display.error("Title cannot be empty")
         raise typer.Exit(EXIT_INVALID_INPUT)
@@ -39,10 +43,6 @@ def edit(
             raise typer.Exit(EXIT_INVALID_INPUT)
 
     tasks = load_tasks()
-
-    if task_id < 1:
-        display.error("Task ID must be positive")
-        raise typer.Exit(EXIT_INVALID_INPUT)
 
     if task_id > len(tasks):
         display.error(f"Task {task_id} not found")
