@@ -102,8 +102,8 @@ class TestEdit:
 
     # --- Invalid input (exit 2) ---
 
-    def test_no_options_shows_warning(self, runner, sample_data, temp_storage):
-        """Test that no options shows a warning, exits 2, and changes nothing."""
+    def test_no_options_shows_error(self, runner, sample_data, temp_storage):
+        """Test that no options shows an error, exits 2, and changes nothing."""
         before = temp_storage.read_text()
 
         result = runner.invoke(app, ["edit", "1"])

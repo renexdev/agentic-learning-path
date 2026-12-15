@@ -34,5 +34,7 @@ def clear(
             display.info("Cancelled")
             raise typer.Abort()
 
-    delete_task(task_id)
+    if not delete_task(task_id, expected=task):
+        display.error(f"Task {task_id} changed since it was read; nothing deleted")
+        raise typer.Exit(EXIT_ERROR)
     display.success(f"Deleted '{task.title}'")

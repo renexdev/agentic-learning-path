@@ -37,7 +37,7 @@ class TestDone:
         """Test that task ID beyond range shows error."""
         result = runner.invoke(app, ["done", "999"])
 
-        assert result.exit_code == 2
+        assert result.exit_code == 1
         assert "Task 999 not found" in result.output
 
     def test_invalid_task_id_zero(self, runner, sample_data):
@@ -103,7 +103,7 @@ class TestDone:
         """Test that marking task from empty storage shows error."""
         result = runner.invoke(app, ["done", "1"])
 
-        assert result.exit_code == 2
+        assert result.exit_code == 1
         assert "Task 1 not found" in result.output
 
     def test_marks_first_task_in_list(self, runner, temp_storage):
